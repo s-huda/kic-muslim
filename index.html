@@ -3337,7 +3337,7 @@
 
         if (mode === "drive") {
           const halo = L.polyline(res.latlngs, {
-            color: "#ffffff", weight: 8, opacity: 0.85, lineCap: "round", lineJoin: "round"
+            color: "#8c232a", weight: 8, opacity: 0.65, lineCap: "round", lineJoin: "round"
           }).addTo(routeLayer);
           L.polyline(res.latlngs, {
             color: "#8c232a", weight: 4.5, opacity: 0.95, lineCap: "round", lineJoin: "round"
@@ -3359,10 +3359,10 @@
           if (selectedId === place.ID) renderDetailSheet();
 
           const baseLine = L.polyline(res.latlngs, {
-            color: "#003585", weight: 5, opacity: 0.22, lineCap: "round", lineJoin: "round"
+            color: "#8c232a", weight: 5, opacity: 0.65, lineCap: "round", lineJoin: "round"
           }).addTo(routeLayer);
           L.polyline(res.latlngs, {
-            color: "#003585", weight: 4.5, opacity: 0.95, dashArray: "2 9", lineCap: "round", lineJoin: "round"
+            color: "#8c232a", weight: 4.5, opacity: 0.95, dashArray: "2 9", lineCap: "round", lineJoin: "round"
           }).addTo(routeLayer);
           map.fitBounds(baseLine.getBounds(), { padding: [60, 60] });
           const mins = res.durationSec > 0
