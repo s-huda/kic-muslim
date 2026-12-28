@@ -1422,10 +1422,10 @@
     }
 
     /* Pin peta serasi warna KIC */
-    .pin-mosque     { background: #003585; }
-    .pin-prayer     { background: #1a56b0; }
-    .pin-restaurant { background: #8c232a; }
-    .pin-shop       { background: #2b62b3; }
+    .pin-mosque     { background: #c2e9ff; }
+    .pin-prayer     { background: #e4ffc2; }
+    .pin-restaurant { background: #DDF3E4; }
+    .pin-shop       { background: #FFF3E0; }
     .pin-friendly   { background: #5d1318; }
     .origin-marker {
       background: var(--kic-maroon-bright);
@@ -1646,10 +1646,10 @@
         </div>
 
         <div class="map-legend">
-          <span class="leg-item"><span class="leg-dot" style="background:#003585"></span>Mosque</span>
-          <span class="leg-item"><span class="leg-dot" style="background:#1a56b0"></span>Prayer Room</span>
-          <span class="leg-item"><span class="leg-dot" style="background:#8c232a"></span>Restaurant</span>
-          <span class="leg-item"><span class="leg-dot" style="background:#2b62b3"></span>Halal Shop</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#c2e9ff"></span>Mosque</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#e4ffc2"></span>Prayer Room</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#DDF3E4"></span>Restaurant</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#FFF3E0"></span>Halal Shop</span>
           <span class="leg-item"><span class="leg-dot" style="background:#5d1318"></span>Muslim-Friendly</span>
         </div>
 
@@ -2159,7 +2159,7 @@
       "Prayer Room":             { color: "#1a56b0", cls: "pin-prayer",     badge: "b-cat-prayer",     icon: "🤲", bg: "#edf3fc", border: "#cfe0f7" },
       "Halal Restaurant":        { color: "#8c232a", cls: "pin-restaurant", badge: "b-cat-restaurant", icon: "🍽️", bg: "#f9ebec", border: "#e8c8cb" },
       "Halal Shop / Grocery":    { color: "#2b62b3", cls: "pin-shop",       badge: "b-cat-shop",       icon: "🛒", bg: "#e6f0fa", border: "#c8dcf4" },
-      "Muslim-Friendly / Cafe":  { color: "#5d1318", cls: "pin-friendly",   badge: "b-cat-friendly",   icon: "🥗", bg: "#f5e9ea", border: "#dfc4c7" }
+      "Muslim-Friendly":  { color: "#5d1318", cls: "pin-friendly",   badge: "b-cat-friendly",   icon: "🥗", bg: "#f5e9ea", border: "#dfc4c7" }
     };
 
     const STORAGE_KEYS = {
@@ -2338,7 +2338,7 @@
       const ver = String(r.Verification_Status || "Needs Check").trim();
       if (active === "no" || ver.toLowerCase() === "closed") return null;
 
-      const cat = CATEGORY_META[r.Primary_Category] ? r.Primary_Category : "Muslim-Friendly / Cafe";
+      const cat = CATEGORY_META[r.Primary_Category] ? r.Primary_Category : "Muslim-Friendly";
       return {
         ID: String(r.ID || `place-${idx + 1}`).trim(),
         Name: name,
@@ -2388,7 +2388,7 @@
     }
 
     function getCategoryMeta(cat) {
-      return CATEGORY_META[cat] || CATEGORY_META["Muslim-Friendly / Cafe"];
+      return CATEGORY_META[cat] || CATEGORY_META["Muslim-Friendly"];
     }
 
     function buildPlaceholderHtml(place, compact = false) {
@@ -2776,11 +2776,11 @@
 
     function renderCategoryPills() {
       const container = document.getElementById("categoryPills");
-      const cats = ["ALL", "Mosque", "Prayer Room", "Halal Restaurant", "Halal Shop / Grocery", "Muslim-Friendly / Cafe"];
+      const cats = ["ALL", "Mosque", "Prayer Room", "Halal Restaurant", "Halal Shop / Grocery", "Muslim-Friendly"];
       const counts = { ALL: allPlaces.length };
       allPlaces.forEach(p => counts[p.Primary_Category] = (counts[p.Primary_Category] || 0) + 1);
       container.innerHTML = cats.map(c => {
-        const label = c === "ALL" ? "All" : c.replace(" / Grocery", "").replace("Muslim-Friendly / Cafe", "Muslim-Friendly");
+        const label = c === "ALL" ? "All" : c.replace(" / Grocery", "").replace("Muslim-Friendly", "Muslim-Friendly");
         const active = activeCategory === c ? "active" : "";
         return `<button class="pill ${active}" data-cat="${escapeAttr(c)}">${escapeHtml(label)} <span class="cnt">${counts[c] || 0}</span></button>`;
       }).join("");
